@@ -11,8 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract Project Zip
-        run: unzip -q -o SherlockHolmes_CompleteChronicles_GodotProject.zip
+      - name: Extract and Patch Project
+        run: |
+          unzip -q -o SherlockHolmes_CompleteChronicles_GodotProject.zip
+          sed -i 's/var delta_v :=/var delta_v: Vector2 =/' sherlock_holmes_chronicles/scripts/ui/GameplayHUD.gd
+          sed -i '/gradle_build\/min_sdk/d; /gradle_build\/target_sdk/d' sherlock_holmes_chronicles/export_presets.cfg
 
       - uses: actions/setup-java@v4
         with:
@@ -41,4 +44,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: SherlockHolmes-Android-APK
-          path: sherlock_holmes_chronicles/build/SherlockHolmes_CompleteChronicles.apk
+          path: sherlock_holmes_chronicles/build/SherlockHolmes_CompleteChronicles.apk 
